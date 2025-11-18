@@ -12,19 +12,19 @@ export const validateBookingRule = BusinessRule({
     script: validateBookingTiming,
     order: 100,
     active: true,
-    description: 'Validates booking timing and checks for conflicts'
+    description: 'Validates booking timing and checks for conflicts',
 })
 
 // Business rule to send notifications on booking status changes
 export const bookingNotificationRule = BusinessRule({
-    $id: Now.ID['booking_notification'],  
+    $id: Now.ID['booking_notification'],
     name: 'Booking Status Notification',
     table: 'x_161908_office_fa_bookings',
     when: 'after',
     action: ['update'],
     script: sendBookingNotification,
     condition: 'current.status.changes()',
-    order: 200,
+    order: 250,
     active: true,
-    description: 'Sends notifications when booking status changes'
+    description: 'Sends notifications when booking status changes',
 })
