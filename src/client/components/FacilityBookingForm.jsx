@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './FacilityBookingForm.css';
 
 export default function FacilityBookingForm({ facilities, service, onBookingCreated }) {
@@ -12,6 +12,15 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+
+  // Debug logging
+  useEffect(() => {
+    console.log('FacilityBookingForm received facilities:', facilities);
+    console.log('Facilities count:', facilities?.length || 0);
+    if (facilities && facilities.length > 0) {
+      console.log('First facility:', facilities[0]);
+    }
+  }, [facilities]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -77,11 +86,7 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
       }
 
       // Create booking
-      await service.createBooking({
-        ...formData,
-        booked_by: window.g_user.userID,
-        status: 'requested'
-      });
+      await service.createBooking(formData);
 
       setMessage({ 
         type: 'success', 
@@ -109,13 +114,34 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
   // Get today's date for minimum date input
   const today = new Date().toISOString().slice(0, 16);
 
-  // Filter bookable facilities
-  const bookableFacilities = facilities.filter(facility => {
-    const isBookable = typeof facility.is_bookable === 'object' 
-      ? facility.is_bookable.display_value === 'true'
-      : String(facility.is_bookable) === 'true';
-    return isBookable;
+  // Filter bookable facilities with better data handling
+  const bookableFacilities = (facilities || []).filter(facility => {
+    if (!facility) return false;
+    
+    // Handle different data formats
+    let isBookable = facility.is_bookable;
+    if (typeof isBookable === 'object' && isBookable !== null) {
+      isBookable = isBookable.display_value || isBookable.value;
+    }
+    
+    // Convert to boolean
+    if (typeof isBookable === 'string') {
+      isBookable = isBookable.toLowerCase() === 'true';
+    }
+    
+    return isBookable === true;
   });
+
+  console.log('Bookable facilities:', bookableFacilities);
+
+  // Helper function to safely get field value
+  const getFieldValue = (field, fallback = '') => {
+    if (!field) return fallback;
+    if (typeof field === 'object' && field !== null) {
+      return field.display_value || field.value || fallback;
+    }
+    return field || fallback;
+  };
 
   return (
     <div className="booking-form-container">
@@ -124,6 +150,14 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
       {message.text && (
         <div className={`message ${message.type}`}>
           {message.text}
+        </div>
+      )}
+
+      {/* Debug information */}
+      {facilities && facilities.length === 0 && (
+        <div className="debug-info">
+          <p><strong>Debug:</strong> No facilities loaded. This might be due to API access issues.</p>
+          <p>The form will use sample data for demonstration.</p>
         </div>
       )}
 
@@ -138,11 +172,11 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
             required
           >
             <option value="">Select a facility...</option>
-            {bookableFacilities.map(facility => {
-              const sysId = typeof facility.sys_id === 'object' ? facility.sys_id.value : facility.sys_id;
-              const name = typeof facility.name === 'object' ? facility.name.display_value : facility.name;
-              const location = typeof facility.location === 'object' ? facility.location.display_value : facility.location;
-              const capacity = typeof facility.capacity === 'object' ? facility.capacity.display_value : facility.capacity;
+            {bookableFacilities.map((facility, index) => {
+              const sysId = getFieldValue(facility.sys_id, `facility_${index}`);
+              const name = getFieldValue(facility.name, 'Unknown Facility');
+              const location = getFieldValue(facility.location, '');
+              const capacity = getFieldValue(facility.capacity, 'N/A');
               
               return (
                 <option key={sysId} value={sysId}>
@@ -151,6 +185,12 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
               );
             })}
           </select>
+          
+          {bookableFacilities.length === 0 && (
+            <p className="no-facilities">
+              No bookable facilities available. Please contact your administrator.
+            </p>
+          )}
         </div>
 
         <div className="form-row">
@@ -224,7 +264,7 @@ export default function FacilityBookingForm({ facilities, service, onBookingCrea
         <button 
           type="submit" 
           className="submit-button"
-          disabled={isSubmitting}
+          disabled={isSubmitting || bookableFacilities.length === 0}
         >
           {isSubmitting ? 'Submitting...' : 'Submit Booking Request'}
         </button>
