@@ -18,7 +18,7 @@ export const validateBookingRule = BusinessRule({
 // Business rule to send notifications on booking status changes
 export const bookingNotificationRule = BusinessRule({
     $id: Now.ID['booking_notification'],
-    name: 'Booking Status Notification',
+    name: 'Hello New Name',
     table: 'x_161908_office_fa_bookings',
     when: 'after',
     action: ['update'],
