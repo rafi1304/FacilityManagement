@@ -5,6 +5,10 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    '8f3c8f9993117210f812f0ba2bba100b': {
+                        table: 'sys_scope_privilege'
+                        id: '8f3c8f9993117210f812f0ba2bba100b'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: '9233218d0331491a8f0e82cf2e8667c6'
