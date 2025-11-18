@@ -60,10 +60,12 @@ declare global {
                     'x_161908_office_fa/main': {
                         table: 'sys_ux_lib_asset'
                         id: '934f40ec675e423e83180d56db2eef5d'
+                        deleted: true
                     }
                     'x_161908_office_fa/main.js.map': {
                         table: 'sys_ux_lib_asset'
                         id: 'b11c901fd03a41e9b4fd614b06c1e9ce'
+                        deleted: true
                     }
                 }
                 composite: [
