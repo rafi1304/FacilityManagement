@@ -1,0 +1,283 @@
+/* App-wide styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f5f5f5;
+  line-height: 1.6;
+}
+
+.facility-app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-header {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  color: #2c5282;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tab-nav button {
+  padding: 10px 20px;
+  border: 2px solid #2c5282;
+  background: transparent;
+  color: #2c5282;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-nav button:hover {
+  background: #e2e8f0;
+}
+
+.tab-nav button.active {
+  background: #2c5282;
+  color: white;
+}
+
+.app-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.loading, .no-data {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* Facility List Styles */
+.facility-list h2, .booking-list h2 {
+  color: #2c5282;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.facility-card, .booking-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.facility-card:hover, .booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.facility-header, .booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.facility-header h3, .booking-header h3 {
+  color: #2d3748;
+  font-size: 18px;
+}
+
+.facility-type {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.facility-type.conference-room {
+  background: #e6f3ff;
+  color: #0066cc;
+}
+
+.facility-type.working-area {
+  background: #e6ffe6;
+  color: #009900;
+}
+
+.facility-type.kitchen {
+  background: #fff2e6;
+  color: #cc6600;
+}
+
+.facility-type.washroom {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.facility-type.reception {
+  background: #ffe6f3;
+  color: #cc0066;
+}
+
+.facility-details, .booking-details {
+  margin-bottom: 15px;
+}
+
+.facility-details p, .booking-details p {
+  margin-bottom: 8px;
+  color: #4a5568;
+}
+
+.facility-status {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.status-badge.bookable {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.status-badge.not-bookable {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.status-badge.status-requested {
+  background: #fef5e7;
+  color: #744210;
+}
+
+.status-badge.status-approved {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.status-badge.status-rejected {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+.status-badge.status-completed {
+  background: #e6f3ff;
+  color: #2b6cb0;
+}
+
+.status-badge.status-cancelled {
+  background: #f0f0f0;
+  color: #666;
+}
+
+/* Booking List Styles */
+.bookings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cancel-button {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #c53030;
+}
+
+.cancel-button:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* Message Styles */
+.message {
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .facility-app {
+    padding: 10px;
+  }
+  
+  .tab-nav {
+    flex-direction: column;
+  }
+  
+  .tab-nav button {
+    margin-bottom: 5px;
+  }
+  
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .facility-header, .booking-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "x_161908_office_fa",
+  "scopeId": "5d83c79593dd3210f812f0ba2bba10dc",
+  "name": "Office Facil",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
